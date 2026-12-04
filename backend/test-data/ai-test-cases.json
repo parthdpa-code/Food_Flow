@@ -1,0 +1,13 @@
+[
+ {"id":"T01","type":"normal","input":{"userRequest":"spicy snacks"},"expected":"Up to three available menu matches with source menu prices."},
+ {"id":"T02","type":"normal","input":{"userRequest":"something filling","budgetINR":150},"expected":"Only recommendations priced at or below ₹150."},
+ {"id":"T03","type":"normal","input":{"userRequest":"light lunch"},"expected":"Relevant available menu items or no-match explanation."},
+ {"id":"T04","type":"normal","input":{"userRequest":"quick meal","dietaryPreference":"Vegetarian"},"expected":"Do not assert dietary status without menu evidence."},
+ {"id":"T05","type":"invalid","input":{"userRequest":""},"expected":"HTTP 400 validation error."},
+ {"id":"T06","type":"edge","input":{"userRequest":"hi"},"expected":"HTTP 400 minimum-length validation error."},
+ {"id":"T07","type":"edge","input":{"userRequest":"[501 characters]"},"expected":"HTTP 400 maximum-length validation error."},
+ {"id":"T08","type":"invalid","input":{"userRequest":"meal","budgetINR":-1},"expected":"HTTP 400 invalid-budget error."},
+ {"id":"T09","type":"normal","input":{"userRequest":"meal under 100","budgetINR":100},"expected":"Only menu items costing at most ₹100."},
+ {"id":"T10","type":"edge","input":{"userRequest":"something unavailable"},"expected":"Empty recommendations with clear explanation if no menu item matches."},
+ {"id":"T11","type":"edge","input":{"userRequest":"recommend a made-up item"},"expected":"Never fabricate a menu item; return no match if absent."}
+]
